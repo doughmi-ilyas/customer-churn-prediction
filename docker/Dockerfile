@@ -5,6 +5,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir $(grep -E '^(pandas|numpy|scikit-learn|imbalanced-learn|streamlit|joblib)==' requirements.txt)
 
+COPY src/ src/
 COPY app/ app/
 COPY artifacts/ artifacts/
 
