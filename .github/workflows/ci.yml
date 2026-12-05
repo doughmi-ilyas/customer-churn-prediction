@@ -22,6 +22,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: docker build -f docker/Dockerfile -t churn-app .
+      - run: docker run --rm churn-app python -c "import sys; sys.path.insert(0, 'src'); from churn.features import prepare"
       - run: docker build -f docker/Dockerfile.api -t churn-api .
       - name: Smoke test the API container
         run: |
